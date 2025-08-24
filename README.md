@@ -31,7 +31,7 @@ StudioLink is an intelligent OpenWebUI Function that automatically discovers and
 
 2. **Install in OpenWebUI**
    - Open OpenWebUI in your browser
-   - Go to **Workspace** → **Functions**
+   - Go to **Settings** → **Admin Settings** → **Functions**
    - Click **"+"** to add a new function
    - Paste the StudioLink code
    - Click **"Save"**

@@ -61,7 +61,7 @@ Once uploaded, users can install StudioLink by:
    `https://raw.githubusercontent.com/YOUR_USERNAME/StudioLink/main/studiolink.py`
 
 2. **Install in OpenWebUI**:
-   - Go to Workspace → Functions
+   - Go to Settings → Admin Settings → Functions
    - Click "+" to add new function
    - Paste the raw URL or code
    - Save and enable

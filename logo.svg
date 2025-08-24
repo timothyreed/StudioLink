@@ -1,46 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="mask-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ff7b7b;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
-    </linearGradient>
+    <!-- 8-bit style color palette -->
+    <style>
+      .pixel { shape-rendering: crispEdges; }
+      .bg-dark { fill: #1a1a2e; }
+      .bg-med { fill: #16213e; }
+      .accent-primary { fill: #e94560; }
+      .accent-secondary { fill: #f39c12; }
+      .highlight { fill: #ffffff; }
+      .shadow { fill: #0f0f23; }
+      .screen-green { fill: #39ff14; }
+      .screen-dark { fill: #0a4d0a; }
+    </style>
   </defs>
   
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="48" fill="url(#bg-gradient)" stroke="#ffffff" stroke-width="2"/>
+  <!-- 8-bit background squares -->
+  <rect x="0" y="0" width="100" height="100" class="bg-dark pixel"/>
   
-  <!-- Studio mask/screen icon -->
-  <rect x="25" y="28" width="30" height="20" rx="3" ry="3" fill="#ffffff" opacity="0.9"/>
-  <rect x="27" y="30" width="26" height="16" rx="2" ry="2" fill="url(#mask-gradient)"/>
+  <!-- Outer border (8-bit style) -->
+  <rect x="4" y="4" width="92" height="92" fill="none" stroke="#e94560" stroke-width="2" class="pixel"/>
+  <rect x="8" y="8" width="84" height="84" fill="none" stroke="#f39c12" stroke-width="1" class="pixel"/>
   
-  <!-- Studio stand -->
-  <rect x="47" y="48" width="6" height="8" fill="#ffffff" opacity="0.8"/>
-  <rect x="42" y="54" width="16" height="3" rx="1" ry="1" fill="#ffffff" opacity="0.8"/>
+  <!-- Main computer/studio terminal -->
+  <rect x="20" y="25" width="40" height="30" class="bg-med pixel"/>
+  <rect x="22" y="27" width="36" height="26" class="shadow pixel"/>
   
-  <!-- Link chains -->
-  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9">
-    <!-- Left chain -->
-    <ellipse cx="15" cy="35" rx="4" ry="6" transform="rotate(-30 15 35)"/>
-    <ellipse cx="20" cy="42" rx="4" ry="6" transform="rotate(-30 20 42)"/>
+  <!-- 8-bit CRT screen -->
+  <rect x="24" y="29" width="32" height="22" class="screen-dark pixel"/>
+  <rect x="25" y="30" width="30" height="20" class="screen-green pixel"/>
+  
+  <!-- 8-bit screen content (pixelated "LM" for LM Studio) -->
+  <g class="screen-dark pixel">
+    <!-- L -->
+    <rect x="27" y="32" width="2" height="8"/>
+    <rect x="27" y="38" width="4" height="2"/>
     
-    <!-- Right chain -->
-    <ellipse cx="85" cy="35" rx="4" ry="6" transform="rotate(30 85 35)"/>
-    <ellipse cx="80" cy="42" rx="4" ry="6" transform="rotate(30 80 42)"/>
+    <!-- M -->
+    <rect x="33" y="32" width="2" height="8"/>
+    <rect x="35" y="34" width="2" height="2"/>
+    <rect x="37" y="32" width="2" height="8"/>
+    
+    <!-- Connection indicator -->
+    <rect x="41" y="34" width="2" height="2"/>
+    <rect x="43" y="36" width="2" height="2"/>
+    <rect x="45" y="34" width="2" height="2"/>
   </g>
   
-  <!-- Connection dots -->
-  <circle cx="15" cy="50" r="3" fill="#ffffff" opacity="0.7"/>
-  <circle cx="85" cy="50" r="3" fill="#ffffff" opacity="0.7"/>
+  <!-- Computer base/stand (8-bit) -->
+  <rect x="35" y="55" width="10" height="6" class="bg-med pixel"/>
+  <rect x="30" y="61" width="20" height="4" class="shadow pixel"/>
+  <rect x="31" y="62" width="18" height="2" class="bg-med pixel"/>
   
-  <!-- Bridge/link line -->
-  <line x1="18" y1="50" x2="82" y2="50" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-dasharray="5,3"/>
+  <!-- 8-bit chain links (left side) -->
+  <g class="accent-primary pixel">
+    <rect x="8" y="35" width="6" height="2"/>
+    <rect x="10" y="33" width="2" height="6"/>
+    <rect x="8" y="42" width="6" height="2"/>
+    <rect x="10" y="40" width="2" height="6"/>
+  </g>
   
-  <!-- Studio emoji-style highlights -->
-  <ellipse cx="35" cy="35" rx="2" ry="1.5" fill="#ffffff" opacity="0.4"/>
-  <ellipse cx="45" cy="35" rx="2" ry="1.5" fill="#ffffff" opacity="0.4"/>
+  <!-- 8-bit chain links (right side) -->
+  <g class="accent-primary pixel">
+    <rect x="86" y="35" width="6" height="2"/>
+    <rect x="88" y="33" width="2" height="6"/>
+    <rect x="86" y="42" width="6" height="2"/>
+    <rect x="88" y="40" width="2" height="6"/>
+  </g>
+  
+  <!-- 8-bit connection line -->
+  <g class="accent-secondary pixel">
+    <rect x="14" y="49" width="4" height="2"/>
+    <rect x="22" y="49" width="4" height="2"/>
+    <rect x="30" y="49" width="4" height="2"/>
+    <rect x="38" y="49" width="4" height="2"/>
+    <rect x="46" y="49" width="4" height="2"/>
+    <rect x="54" y="49" width="4" height="2"/>
+    <rect x="62" y="49" width="4" height="2"/>
+    <rect x="70" y="49" width="4" height="2"/>
+    <rect x="78" y="49" width="4" height="2"/>
+    <rect x="82" y="49" width="4" height="2"/>
+  </g>
+  
+  <!-- 8-bit connection nodes -->
+  <rect x="12" y="47" width="4" height="4" class="highlight pixel"/>
+  <rect x="13" y="48" width="2" height="2" class="accent-primary pixel"/>
+  
+  <rect x="84" y="47" width="4" height="4" class="highlight pixel"/>
+  <rect x="85" y="48" width="2" height="2" class="accent-primary pixel"/>
+  
+  <!-- 8-bit "STUDIO LINK" text effect -->
+  <g class="accent-secondary pixel">
+    <!-- S -->
+    <rect x="25" y="75" width="3" height="1"/>
+    <rect x="25" y="76" width="1" height="1"/>
+    <rect x="26" y="77" width="2" height="1"/>
+    <rect x="27" y="78" width="1" height="1"/>
+    <rect x="25" y="79" width="3" height="1"/>
+    
+    <!-- L -->
+    <rect x="30" y="75" width="1" height="5"/>
+    <rect x="31" y="79" width="2" height="1"/>
+    
+    <!-- Link symbol -->
+    <rect x="35" y="77" width="1" height="1"/>
+    <rect x="37" y="77" width="1" height="1"/>
+    <rect x="36" y="76" width="1" height="3"/>
+    
+    <!-- Additional decorative pixels -->
+    <rect x="70" y="75" width="1" height="1" class="accent-primary pixel"/>
+    <rect x="72" y="77" width="1" height="1" class="accent-primary pixel"/>
+    <rect x="74" y="79" width="1" height="1" class="accent-primary pixel"/>
+  </g>
+  
+  <!-- 8-bit highlight pixels for retro effect -->
+  <rect x="12" y="12" width="2" height="2" class="highlight pixel" opacity="0.7"/>
+  <rect x="84" y="16" width="2" height="2" class="highlight pixel" opacity="0.5"/>
+  <rect x="88" y="84" width="2" height="2" class="highlight pixel" opacity="0.6"/>
+  <rect x="16" y="88" width="2" height="2" class="highlight pixel" opacity="0.4"/>
 </svg>
